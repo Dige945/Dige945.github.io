@@ -65,6 +65,9 @@ xieyudiwhu AT 163.com / [GitHub](https://github.com/Dige945) / [Blog]({{ '/blog/
 </button>
 
 {% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign pinned_pubs = pubs | where_exp: "post", "post.home_pinned == true" %}
+{% assign other_pubs = pubs | where_exp: "post", "post.home_pinned != true" %}
+{% assign pubs = pinned_pubs | concat: other_pubs %}
 {% for post in pubs %}
   {% include home-publication.html post=post index=forloop.index %}
 {% endfor %}
